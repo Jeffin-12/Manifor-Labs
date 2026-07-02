@@ -57,20 +57,6 @@ export default function Editorial() {
             team can reach it again, from the same data, by the same method.
           </p>
         </RevealFade>
-
-        <RevealFade delay={0.7}>
-          <div
-            className="mono"
-            style={{
-              marginTop: 56,
-              fontSize: 11,
-              letterSpacing: '0.16em',
-              color: 'var(--fg-faint)',
-            }}
-          >
-            SCROLL TO BEGIN SCAN
-          </div>
-        </RevealFade>
       </div>
     </ScanSection>
   );

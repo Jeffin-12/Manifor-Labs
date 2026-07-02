@@ -14,9 +14,6 @@ export default function Closing() {
       <span className="mono" style={{ fontSize: 11, color: 'var(--fg-faint)' }}>
         MANIFOR LABS © {new Date().getFullYear()}
       </span>
-      <a href="mailto:hello@manifor.com" className="mono" style={{ fontSize: 11, color: 'var(--fg-dim)' }}>
-        hello@manifor.com
-      </a>
     </footer>
   );
 }

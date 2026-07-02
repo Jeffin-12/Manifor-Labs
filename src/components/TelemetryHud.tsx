@@ -65,9 +65,6 @@ export default function TelemetryHud() {
 
   return (
     <div aria-hidden="true">
-      <div className="mono" style={{ ...cornerStyle, top: 24, left: 24 }}>
-        SYS.ID: MNFR-2026
-      </div>
       <div className="mono" style={{ ...cornerStyle, top: 24, right: 24 }}>
         {now ? formatUtc(now) : '--:--:-- UTC'}
       </div>
