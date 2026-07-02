@@ -1,0 +1,106 @@
+---
+title: "Measuring What We Cannot Yet Explain"
+subtitle: "A framework for behavioral auditing of deployed language systems"
+abstract: "A protocol for auditing model behavior that separates the act of measurement from the act of explanation. Rather than waiting for a mechanistic account of why a system behaves as it does, a rigorous, repeatable measurement layer ships first — most deployed systems today have neither."
+date: "2026-03-14"
+authors: ["Manifor Labs Research"]
+readingTime: "14 min"
+---
+
+## Introduction
+
+Every deployed model accumulates a gap between what it does and what its
+operators can say about why. This gap is usually invisible in the metrics
+that get reported publicly — accuracy, latency, uptime — because none of
+those metrics are designed to detect it. A system can hit every service
+level target it has ever been measured against while behaving in ways
+nobody who built it could predict, defend, or reproduce on demand.
+
+We think this gap is the central open problem in applied AI safety, and
+that it has been chronically under-resourced relative to capability work.
+This paper is not a solution to that problem. It is a description of the
+measurement layer we believe has to exist before a solution is even
+possible to evaluate.
+
+## The Measurement–Explanation Split
+
+Most audits conflate two separate questions: *what did the system do*, and
+*why did it do that*. The first question is empirical and, in principle,
+answerable by observation alone. The second is interpretive, and in the
+current state of the field, frequently unanswerable with any confidence at
+all.
+
+Treating these as one question produces a bad incentive: teams either wait
+for interpretability research to mature before auditing anything, or they
+skip measurement and jump straight to post-hoc narrative explanations that
+sound plausible but were never tested against the system's actual behavior
+under controlled variation.
+
+We split them deliberately. A behavioral audit, in our framework, produces
+a dataset of measured responses under systematically varied conditions —
+nothing more. It does not claim to explain the mechanism. It claims only
+that the measurement is real, repeatable, and adversarially probed.
+
+## The Focal-Band Protocol
+
+Our internal tooling scans a model's behavior the way an instrument scans
+a physical volume: not everywhere at once, and not randomly, but along a
+deliberate axis of variation, with a narrow band of active attention that
+sweeps through the space of inputs.
+
+At any given point in the scan, most of the input space is represented at
+low fidelity — sampled sparsely, logged coarsely. The band currently under
+active examination gets a different treatment: dense resampling,
+adversarial perturbation, and cross-checked scoring from more than one
+evaluation method. As the scan proceeds, the band moves. Nothing is
+examined at full resolution forever, because nothing needs to be — the
+goal is coverage over time, not permanent surveillance of any one slice.
+
+<FocalBandDemo />
+
+This is slower than a single-pass evaluation suite. We think that's the
+right trade. A fast audit that only samples the input space once will miss
+the conditions under which a model's behavior changes, which are
+precisely the conditions an audit exists to find.
+
+### Why a moving band, and not a fixed test set
+
+Fixed test sets get overfit, whether deliberately or through ordinary
+iteration pressure. A moving band that resamples different regions of the
+input space over time is harder to game because there is no fixed target
+to game against. The cost is that any single audit run is incomplete by
+design — coverage accumulates across runs, not within one.
+
+## Results
+
+Across the systems we've applied this protocol to internally, the two
+findings that surprised us most were not about capability at all. They
+were about the *shape* of behavioral drift: it clusters in specific
+regions of input space rather than distributing evenly, and it tends to
+correlate more strongly with upstream data changes than with model
+version changes.
+
+That second finding, if it holds up under wider testing, has a direct
+operational consequence: version-gating a deployment is necessary but not
+sufficient. A model that has not changed can still have changed behavior,
+because the distribution of things people ask it has changed underneath
+it.
+
+## Limitations
+
+This protocol tells you where behavior is unstable. It does not tell you
+why, and we want to be explicit that we are not claiming otherwise. It is
+also expensive relative to a one-shot benchmark, and its coverage
+guarantees are statistical, not exhaustive — a region of input space that
+the band has not yet swept through is, by definition, unaudited.
+
+We consider both of these acceptable costs for what the protocol buys:
+a measurement layer that can be trusted independently of whether anyone
+has yet explained the mechanism underneath it.
+
+## Conclusion
+
+We don't think measurement replaces explanation. We think it has to come
+first, because an explanation that hasn't been checked against systematic
+measurement is a story, not a finding. This paper describes the
+instrument. The explanations are the paper we haven't written yet.

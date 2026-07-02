@@ -1,0 +1,108 @@
+:root {
+  /* -- surfaces -- */
+  --void: #000000;
+  --slate: #0a0a0b;
+
+  /* -- ink -- */
+  --fg: #f5f5f5;
+  --fg-dim: rgba(245, 245, 245, 0.6);
+  --fg-faint: rgba(245, 245, 245, 0.32);
+
+  /* -- structure -- */
+  --hairline: rgba(255, 255, 255, 0.08);
+  --hairline-strong: rgba(255, 255, 255, 0.16);
+  --grid-unit: 96px;
+
+  /* -- instrumentation accents (desaturated, clinical -- never neon) -- */
+  --accent-cyan: #7fd8ce;
+  --accent-amber: #c99a5c;
+
+  /* -- reading room: inverted light-box, not a dimmer dark theme -- */
+  --paper: #f6f5f1;
+  --ink: #15140f;
+  --ink-dim: rgba(21, 20, 15, 0.64);
+  --ink-faint: rgba(21, 20, 15, 0.38);
+  --paper-hairline: rgba(21, 20, 15, 0.13);
+  --accent-on-paper: #1f7a6c;
+
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--void);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+  padding: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-feature-settings: 'tnum' 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.serif {
+  font-family: var(--font-serif);
+}
+
+::selection {
+  background: var(--accent-cyan);
+  color: #000;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* -- dossier morph: shared-element transition between the homepage card
+   and the reading-room header --
+   The instrument's power-down (TRANSITION_OUT -> DORMANT) is driven by
+   the InstrumentState machine through the ScanVolume shader's uPower
+   uniform, not a CSS filter here -- one mechanism, not two competing
+   ones. GridOverlay is deliberately absent from this file entirely: it is
+   the immutable coordinate system and must never react to anything. */
+
+::view-transition-group(*) {
+  animation-duration: 0.62s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
